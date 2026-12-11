@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coquette Music Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #dcecff, #91b9e8);
+  color: #385b83;
+}
+
+.container {
+  width: 100%;
+  max-width: 380px;
+  padding: 28px;
+  text-align: center;
+  background: #f8fbff;
+  border: 2px solid white;
+  border-radius: 30px;
+  box-shadow: 0 12px 35px #315b8933;
+}
+
+.cover {
+  width: 200px;
+  height: 200px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 75px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #a8caf2, #e9f3ff);
+}
+
+h2 {
+  margin-bottom: 5px;
+}
+
+.artist {
+  color: #88a9cf;
+  margin-bottom: 25px;
+}
+
+.upload {
+  display: block;
+  padding: 13px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  background: #e7f1ff;
+  font-size: 14px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+audio {
+  width: 100%;
+  margin: 10px 0;
+}
+
+#status {
+  font-size: 13px;
+  color: #85a5cb;
+  min-height: 20px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #9bb4d2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="cover">🎧</div>
+
+  <h2> MUSIC 🎧 </h2>
+  <div class="artist">♡ Your Little Music Space ♡</div>
+
+  <label class="upload">
+    🎵 PILIH LAGU
+    <input type="file" id="fileInput" accept="audio/*">
+  </label>
+
+  <audio id="music" controls></audio>
+
+  <p id="status">Pilih lagu favoritmu ♡</p>
+
+  <div class="footer">
+    MADE WITH LOVE ♡<br>
+    COQUETTE MUSIC STUDIO
+  </div>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+const fileInput = document.getElementById("fileInput");
+const status = document.getElementById("status");
+
+let audioURL = null;
+
+fileInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (audioURL) {
+    URL.revokeObjectURL(audioURL);
+  }
+
+  audioURL = URL.createObjectURL(file);
+
+  music.src = audioURL;
+  music.load();
+
+  status.textContent = "Memuat lagu ♡";
+});
+
+music.addEventListener("canplay", function() {
+  status.textContent = "Lagu siap diputar ♡";
+});
+
+music.addEventListener("playing", function() {
+  status.textContent = "Now Playing ♡";
+});
+
+music.addEventListener("pause", function() {
+  if (!music.ended && music.currentTime > 0) {
+    status.textContent = "Music paused ♡";
+  }
+});
+
+music.addEventListener("ended", function() {
+  status.textContent = "Lagu selesai ♡";
+});
+
+music.addEventListener("error", function() {
+  status.textContent = "Audio tidak dapat dibaca.";
+});
+</script>
+
+</body>
+</html>
